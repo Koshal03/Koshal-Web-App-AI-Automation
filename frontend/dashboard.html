@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dashboard | Koshal Kumar</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#4f8cff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="icon" href="/icons/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="/css/style.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
+</head>
+<body>
+<main>
+<section class="wrap reveal dash">
+  <div class="dash-top">
+    <div>
+      <p class="eyebrow"><span class="livedot"></span> Live</p>
+      <h2>Business Analytics Dashboard</h2>
+      <p class="sub" style="margin-bottom:0">Updates every 2.5 seconds · last update <b id="d-time">--:--:--</b></p>
+    </div>
+    <span class="status" id="d-status">Connecting…</span>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi"><span class="kico" style="--c:#4f8cff"><i class="ti ti-currency-dollar"></i></span><small>Revenue</small><b id="d-rev">$0</b><em id="d-rev-d"></em></div>
+    <div class="kpi"><span class="kico" style="--c:#22d3ee"><i class="ti ti-users"></i></span><small>Visitors</small><b id="d-vis">0</b><em id="d-vis-d"></em></div>
+    <div class="kpi"><span class="kico" style="--c:#9b6bff"><i class="ti ti-target-arrow"></i></span><small>Leads</small><b id="d-lead">0</b><em id="d-lead-d"></em></div>
+    <div class="kpi"><span class="kico" style="--c:#ff6bd6"><i class="ti ti-percentage"></i></span><small>Conversion</small><b id="d-conv">0%</b><em id="d-conv-d"></em></div>
+  </div>
+
+  <div class="dash-row r1">
+    <div class="card"><h3>Traffic <small>(live)</small></h3><div class="cbox"><canvas id="big-line"></canvas></div></div>
+    <div class="card"><h3>Service split</h3><div class="cbox short"><canvas id="big-donut"></canvas></div><ul class="legend" id="legend"></ul></div>
+  </div>
+  <div class="dash-row r2">
+    <div class="card"><h3>Orders <small>(last 10 hours)</small></h3><div class="cbox short"><canvas id="big-bars"></canvas></div></div>
+    <div class="card"><h3>Activity feed</h3><ul class="feed" id="feed"></ul></div>
+  </div>
+</section>
+</main>
+<script src="/js/config.js"></script>
+<script src="/js/data.js"></script>
+<script src="/js/layout.js"></script>
+<script src="/js/main.js"></script>
+<script src="/js/dashboard.js"></script>
+</body>
+</html>

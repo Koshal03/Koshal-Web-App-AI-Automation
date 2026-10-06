@@ -1,0 +1,18 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reset cache</title>
+<style>body{font:18px/1.6 system-ui;background:#04061a;color:#eef1ff;display:grid;place-items:center;height:100vh;margin:0;text-align:center}b{color:#2fe08c}</style></head>
+<body><div><h2>Cleaning old cache…</h2><p id="m">Please wait</p></div>
+<script>
+(async () => {
+  const m = document.getElementById("m");
+  try {
+    const regs = await navigator.serviceWorker.getRegistrations();
+    await Promise.all(regs.map(r => r.unregister()));
+    const keys = await caches.keys();
+    await Promise.all(keys.map(k => caches.delete(k)));
+    m.innerHTML = `<b>Done!</b> Removed ${regs.length} service worker(s) and ${keys.length} cache(s).<br>Opening the site…`;
+  } catch (e) { m.textContent = "Could not clear automatically: " + e; return; }
+  setTimeout(() => location.replace("/index.html?fresh=" + Date.now()), 1500);
+})();
+</script></body></html>
